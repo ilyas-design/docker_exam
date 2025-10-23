@@ -1,0 +1,27 @@
+services:
+  nginx1:
+    image: nginx:alpine
+    container_name: nginx1
+    ports:
+      - "30080:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html
+    restart: unless-stopped
+
+  nginx2:
+    image: nginx:alpine
+    container_name: nginx2
+    ports:
+      - "30081:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html
+    restart: unless-stopped
+
+  apache:
+    image: httpd:alpine
+    container_name: apache
+    ports:
+      - "30082:80"
+    volumes:
+      - ./index.html:/usr/local/apache2/htdocs/index.html
+    restart: unless-stopped
